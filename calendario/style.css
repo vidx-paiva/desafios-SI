@@ -1,0 +1,294 @@
+:root {
+    --fundo-dark: #0f0c29; /* Preto azulado */
+    --roxo-neon: #a29bfe;
+    --azul-neon: #23afda;
+    --degrade: linear-gradient(135deg, #0f0c29, #302b63, #24243e); /* Mix Preto, Roxo e Azul */
+    --texto-claro: #f5f5f5;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fundo */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--fundo-dark); /* Fundo da página preto */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.05); /* Vidro fumê */
+    backdrop-filter: blur(10px); /* Efeito de desfoque atrás do calendário */
+    padding: 30px;
+    border-radius: 20px;
+    width: 800px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    color: var(--texto-claro);
+}
+
+/* Título */
+h2 {
+    color: var(--roxo-neon);
+    text-shadow: 0 0 10px rgba(162, 155, 254, 0.5);
+}
+
+/* Navegação */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.nav a {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.nav a:hover {
+    background: #6272a4; /* Roxo acinzentado ao passar o mouse */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.nav a[href="logout.php"] {
+    background: rgba(255, 85, 85, 0.2);
+    border-color: #ff5555;
+    color: #ff5555;
+}
+
+nav a[href="logout.php"]:hover {
+    background: #ff5555;
+    color: white;
+}
+
+/* Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(0, 0, 0, 0.2);
+    /* O segredo está aqui: força todas as colunas a terem a mesma largura */
+    table-layout: fixed; 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+th {
+    background: linear-gradient(to right, #6a11cb, #2575fc); /* Degradê Roxo -> Azul no topo */
+    color: white;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+td {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Define uma altura fixa para que os quadrados sejam uniformes */
+    height: 110px; 
+    vertical-align: top;
+    position: relative;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.02);
+    /* Garante que o conteúdo não empurre a borda do quadrado */
+    overflow: hidden; 
+}
+
+td:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Efeito leve de grade */
+tr:nth-child(even) td {
+    background: var(--cinza-claro);
+}
+
+/* Hoje */
+.hoje {
+    background: #ffeaa7;
+    font-weight: bold;
+}
+
+/* Fim de semana */
+.fim-semana a, .fim-semana span {
+    color: #ff79c6 !important; /* Rosa Neon */
+    text-shadow: 0 0 5px rgba(255, 121, 198, 0.5);
+}
+
+/* Vazios */
+.empty {
+    background: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Garante que o link dentro da célula ocupe todo o espaço para ser clicável */
+td a, td span {
+    display: block;
+    text-align: left; /* Alinha o número à esquerda */
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-decoration: none;
+}
+
+.evento {
+    display: block; /* Ocupa a largura disponível */
+    margin: 4px 0;   /* Margem vertical, zero na horizontal para alinhar à esquerda */
+    padding: 4px 8px;
+    border-radius: 8px; /* Menos redondo, mais quadrado/moderno */
+    font-size: 11px;
+    font-weight: bold;
+    
+    /* CORES NOVAS */
+    background: rgba(162, 155, 254, 0.2); /* Roxo transparente */
+    color: #a29bfe;                      /* Texto Roxo */
+    border: 1px solid #23afda;           /* Borda Ciano/Azul */
+    
+    text-align: left; /* Alinha o texto do evento à esquerda também */
+    box-shadow: 0 0 8px rgba(35, 175, 218, 0.3); /* Brilho na borda */
+}
+
+/* Diferenciar Feriado do Evento Comum */
+.evento {
+    display: block;
+    margin: 4px 0;
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 10px; /* Diminuir levemente a fonte ajuda a caber no quadrado */
+    font-weight: bold;
+    background: rgba(162, 155, 254, 0.2);
+    color: #a29bfe;
+    border: 1px solid #23afda;
+    text-align: left;
+    white-space: nowrap;      /* Impede o texto de pular linha */
+    overflow: hidden;         /* Esconde o que sobrar */
+    text-overflow: ellipsis;  /* Adiciona "..." se o texto for muito longo */
+}
+/* Efeito ao passar o mouse nas células que têm dias (ignora as vazias) */
+td:not(.empty):hover {
+    background-color: #d1d8e0 !important; /* Um cinza mais escuro */
+    cursor: pointer;
+    transition: background 0.2s ease-in-out; /* Deixa a mudança suave */
+}
+
+input[type="text"], input[type="password"] {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+/* Estilo específico para a página de login */
+.login-body {
+    background: radial-gradient(circle at top right, #302b63, #0f0c29, #000);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    width: 350px;
+    text-align: center;
+}
+
+.login-box h2 {
+    color: #a29bfe; /* Roxo Neon */
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: #8be9fd; /* Azul Ciano */
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+/* Campos de Input Animados */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 16px;
+    color: #fff;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 10px 0;
+    color: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+/* Animação do Label subindo ao clicar */
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+    top: -20px;
+    left: 0;
+    color: #a29bfe;
+    font-size: 12px;
+}
+
+.input-group input:focus {
+    border-bottom: 2px solid #23afda; /* Borda azul ao focar */
+}
+
+/* Botão de Login Estilizado */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #6c5ce7, #00cec9);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 206, 201, 0.6);
+}
+
+.login-footer {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.login-footer a {
+    color: #8be9fd;
+    text-decoration: none;
+    font-weight: bold;
+}

@@ -1,0 +1,193 @@
+:root {
+    --bg-fundo-site: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    --cor-primaria: #4facfe;
+    --cor-secundaria: #00f2fe;
+    --cor-texto: #333;
+    --cor-branco: #ffffff;
+    --cor-borda: #ddd;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg-fundo-site);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Container principal */
+.container {
+    background: var(--cor-branco);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 320px;
+    transition: 0.3s;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* Título */
+h2 {
+    margin-bottom: 20px;
+    color: var(--cor-texto);
+}
+
+/* Inputs */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid var(--cor-borda);
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+/* Efeito ao clicar */
+input:focus, select:focus {
+    border-color: var(--cor-primaria);
+    outline: none;
+    box-shadow: 0 0 5px rgba(79, 172, 254, 0.5);
+}
+
+/* Botão */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover botão */
+button:hover {
+    transform: scale(1.03);
+    opacity: 0.9;
+}
+
+button:active {
+    transform: scale(o.98);
+}
+
+/* Resultado */
+.resultado {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f1f9ff;
+    border-left: 5px solid var(--cor-primaria);
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--cor-texto);
+}
+
+/* HISTÓRICO */
+.historico-container {
+    margin-top: 30px;
+    width: 90%;
+    max-width: 600px;
+    background: var(--cor-branco);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+/* Cabeçalho */
+th {
+    background: var(--cor-primaria);
+    color: white;
+    padding: 10px;
+}
+
+/* Linhas */
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+/* Efeito zebra */
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Hover linha */
+tr:hover {
+    background: #eef6ff;
+}
+
+/* RESPONSIVO */
+@media (max-width: 500px) {
+    .container {
+        width: 100%;
+    }
+
+    .historico-container {
+        width: 100%;
+        max-width:  800px;
+        overflow-x: auto;
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+th{
+    background: rgba(255, 255, 255, 00.2);
+    padding: 15px;
+    text-align: center;
+}
+
+td {
+    padding: 15px;
+    text-align: center;
+    background: var(--bg-vidro);
+    border-bottom: 1px solid var(--borda-vidro);
+    backdrop-filter: var(--blur);
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+@keyframes fadeIn{
+    form {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
